@@ -455,6 +455,12 @@
     const response = await fetch(CONFIG_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`config.json non disponibile (HTTP ${response.status}).`);
     config = validateConfig(await response.json());
+    // Check for "debug" url parameter to override config.debug.enabled
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has("debug")) {
+      const debugParam = urlParams.get("debug");
+      config.debug.enabled = debugParam === "true" || debugParam === "1";
+    }
     days = config.days;
     progress = readProgress();
 
@@ -464,7 +470,7 @@
     refreshUI();
 
     // Controlla l'orario italiano periodicamente: la casella si sblocca senza ricaricare la pagina.
-    window.setInterval(refreshUI, 15000);
+    // window.setInterval(refreshUI, 15000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) refreshUI();
     });
