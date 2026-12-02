@@ -620,7 +620,7 @@ h1 .year {
   --glare-y: 50%;
   position: relative;
   width: 100%;
-  aspect-ratio: 4.25 / 6;
+  aspect-ratio: 4 / 6;
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
   transition: transform .18s ease-out;
@@ -872,10 +872,11 @@ h1 .year {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 23px 17px;
+  padding: 12px 17px;
   overflow: hidden;
   text-align: center;
   background: #f5e8ce;
+  background: linear-gradient(145deg, #f8ebd1, #e6cfaa);
 }
 
 .custom-card::before {
@@ -886,39 +887,6 @@ h1 .year {
   background-image: radial-gradient(rgba(99, 64, 42, .35) .7px, transparent .7px);
   background-size: 9px 9px;
   pointer-events: none;
-}
-
-.custom-card--18 {
-  background: linear-gradient(145deg, #f8ebd1, #e9d8bd);
-
-}
-
-.custom-card--19 {
-  background: linear-gradient(145deg, #e5eee2, #c8d8c8);
-}
-
-.custom-card--20 {
-  background: linear-gradient(145deg, #f7e4d7, #e7c7b9);
-}
-
-.custom-card--21 {
-  background: linear-gradient(145deg, #e8e4f0, #cfc7dd);
-}
-
-.custom-card--22 {
-  background: linear-gradient(145deg, #f4edcf, #e5d7a7);
-}
-
-.custom-card--23 {
-  background: linear-gradient(145deg, #dcebe8, #b9d1cb);
-}
-
-.custom-card--24 {
-  background: linear-gradient(145deg, #f5e0dc, #dfb9b4);
-}
-
-.custom-card--25 {
-  background: linear-gradient(145deg, #f8edda, #e9d2a4);
 }
 
 .custom-eyebrow {
@@ -983,7 +951,7 @@ h1 .year {
 }
 
 .custom-card p {
-  margin: 3px 0;
+  margin: 4px 0;
   font-size: 14px;
 }
 .custom-card p:last-child {
