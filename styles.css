@@ -620,7 +620,7 @@ h1 .year {
   --glare-y: 50%;
   position: relative;
   width: 100%;
-  aspect-ratio: 5 / 6.05;
+  aspect-ratio: 4.25 / 6;
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
   transition: transform .18s ease-out;
@@ -976,7 +976,7 @@ h1 .year {
   margin: 0;
   color: #493a30;
   font-family: var(--font-display);
-  font-size: clamp(20px, 5vw, 25px);
+  font-size: clamp(18px, 4.5vw, 25px);
   font-weight: 400;
   line-height: 1.15;
   margin-bottom: 8px;
@@ -984,6 +984,7 @@ h1 .year {
 
 .custom-card p {
   margin: 3px 0;
+  font-size: 14px;
 }
 .custom-card p:last-child {
   position: relative;
