@@ -965,6 +965,11 @@ h1 .year {
   line-height: 1.45;
 }
 
+.custom-card a {
+  text-decoration: underline;
+  color: #7b5c3a;
+}
+
 .custom-card--19 .custom-art {
   color: #4a7464;
   border-color: rgba(67, 109, 91, .38);
