@@ -951,7 +951,7 @@ h1 .year {
 }
 
 .custom-card p {
-  margin: 4px 0;
+  margin: 3px 0;
   font-size: 14px;
 }
 .custom-card p:last-child {
@@ -965,9 +965,66 @@ h1 .year {
   line-height: 1.45;
 }
 
+.overlay-popup a,
 .custom-card a {
   text-decoration: underline;
   color: #7b5c3a;
+}
+
+.template-popup-frame a {
+  text-decoration: underline;
+  color: #f0d79d;
+}
+
+.custom-card .custom-button {
+  margin: 0px 0 3px 0;
+}
+
+.custom-button {
+  display: inline-flex;
+  align-items: center;
+  /* gap: 7px; */
+  padding: 5px 9px;
+  color: #fff0d6;
+  border: 1px solid rgba(122, 98, 51, 0.35);
+  border-radius: 30px;
+  background: rgba(41, 37, 30, 0.45);
+  /* font-size: 8px; */
+  /* font-weight: 700; */
+  /* letter-spacing: .14em; */
+  pointer-events: all;
+}
+
+.template-popup-frame {
+  z-index: 99;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  background: rgba(0, 0, 0, .60);
+  user-select: all;
+}
+.gift-card-popup {
+  padding: 20px 18px 18px;
+  border: 1px solid rgba(220, 190, 130, .35);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(68, 107, 78, .28), transparent 55%),
+    linear-gradient(150deg, #18392e, #143027 80%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .06);
+  pointer-events: all;
+}
+.gift-card-popup * {
+  user-select: text;
+}
+.template-popup-close {
+  margin-top: 12px;
 }
 
 .custom-card--19 .custom-art {

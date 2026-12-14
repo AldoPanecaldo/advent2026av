@@ -205,6 +205,7 @@
     const revealedCount = days.filter(isRevealed).length;
     elements.progressValue.textContent = `${revealedCount}/${DAY_COUNT}`;
     elements.progressFill.style.width = `${(revealedCount / DAY_COUNT) * 100}%`;
+    
   }
 
   function renderDebugList() {
@@ -284,6 +285,44 @@
     resetTilt();
     setModalVisibility(elements.cardModal, true);
     elements.closeCardButton.focus({ preventScroll: true });
+
+  }
+
+  function openTemplatePopupFrame(templateId) {
+    // Mostra un div sulla pagina con il contenuto del template specificato
+    const template = document.getElementById(templateId);
+    if (!template) return;
+    const popup = document.createElement("div");
+    popup.className = "template-popup-frame";
+    popup.setAttribute("role", "dialog");
+    popup.setAttribute("aria-modal", "true");
+    popup.setAttribute("aria-label", "Contenuto del template");
+    const content = document.createElement("div");
+    content.className = "template-popup-content";
+    content.appendChild(template.content.cloneNode(true));
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "template-popup-close custom-button";
+    closeButton.textContent = "Chiudi";
+    closeButton.addEventListener("click", () => {
+      document.body.removeChild(popup);
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus({ preventScroll: true });
+      }
+    });
+    popup.appendChild(content);
+    popup.appendChild(closeButton);
+    document.body.appendChild(popup);
+    closeButton.focus({ preventScroll: true });
+    // Optional: add event listener to close the popup when clicking outside the content
+    popup.addEventListener("click", (event) => {
+      if (event.target === popup) {
+        document.body.removeChild(popup);
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus({ preventScroll: true });
+        }
+      }
+    });
   }
 
   function updateCardStatus(day) {
@@ -468,6 +507,20 @@
     elements.openDebugButton.hidden = !config.debug.enabled;
     attachEvents();
     refreshUI();
+
+    // Interval periodico per aggiungere listener ai pulsanti
+    window.setInterval(() => {
+      // Aggiungi listener per visualizzare buono regalo
+      const openGiftLinkButton = document.getElementById("openGiftLinkButton");
+      if (openGiftLinkButton) {
+        if (!openGiftLinkButton.hasAttribute("data-listener-added")) {
+          openGiftLinkButton.addEventListener("click", () => {
+            openTemplatePopupFrame("giftCardPopUp");
+          });
+          openGiftLinkButton.setAttribute("data-listener-added", "true");
+        }
+      }
+    }, 1000);
 
     // Controlla l'orario italiano periodicamente: la casella si sblocca senza ricaricare la pagina.
     // window.setInterval(refreshUI, 15000);
