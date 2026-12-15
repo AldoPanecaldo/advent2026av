@@ -23,6 +23,8 @@ html {
   min-width: 320px;
   min-height: 100%;
   background: var(--pine-deep);
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 body {
