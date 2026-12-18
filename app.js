@@ -95,7 +95,9 @@
     const today = now.date;
     if (today > day.date) return true;
     if (today < day.date) return false;
-    return now.hour >= Number(config.unlockHour ?? 7);
+    if (day.forceUnlock) return true;
+    if (day.overrideUnlockHour !== undefined && day.overrideUnlockHour > 0) return now.hour >= Number(day.overrideUnlockHour);
+    else return now.hour >= Number(config.unlockHour ?? 7);
   }
 
   function isRevealed(day) {
@@ -109,7 +111,7 @@
   function syncScheduledUnlocks() {
     let changed = false;
     days.forEach((day) => {
-      if (day.debugUnlock === true && isPastUnlockTime(day) && !isUnlocked(day)) {
+      if ((day.forceUnlock || (day.debugUnlock === true && isPastUnlockTime(day))) && !isUnlocked(day)) {
         progress.unlocked.push(day.date);
         changed = true;
       }

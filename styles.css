@@ -666,6 +666,7 @@ h1 .year {
   color: transparent;
   border-radius: inherit;
   opacity: 0;
+  pointer-events: none;
 }
 .card-stage.is-revealed .card-flip::after {
   opacity: 0;
@@ -1021,11 +1022,13 @@ h1 .year {
 .custom-card a {
   text-decoration: underline;
   color: #7b5c3a;
+  pointer-events: all;
 }
 
 .template-popup-frame a {
   text-decoration: underline;
   color: #f0d79d;
+  pointer-events: none;
 }
 
 .custom-card .custom-button {
@@ -1074,6 +1077,7 @@ h1 .year {
 }
 .gift-card-popup * {
   user-select: text;
+  pointer-events: all;
 }
 .template-popup-close {
   margin-top: 12px;
