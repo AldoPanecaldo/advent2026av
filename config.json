@@ -16,7 +16,7 @@
       "date": "2026-12-19",
       "debugUnlock": true,
       "forceUnlock": false,
-      "overrideUnlockHour": -1
+      "overrideUnlockHour": 7
     },
     {
       "date": "2026-12-20",
